@@ -39,3 +39,15 @@ for arquivo in arquivos_baguncados:
     shutil.move(os.path.join(pasta_baguncada, arquivo), destino)
 
 print("Arquivos organizados com sucesso!")
+
+# para arquivos zipados
+pasta_zip = os.path.join(pasta_organizada, 'ZIPs')
+arquivos_zip = os.listdir(pasta_zip)
+
+for arquivo in arquivos_zip:
+    if arquivo.endswith('.zip'):
+        caminho_zip = os.path.join(pasta_zip, arquivo)
+        with ZipFile(caminho_zip, 'r') as zip_ref:
+            zip_ref.extractall(pasta_zip)
+        os.remove(caminho_zip)  # Remove o arquivo zip após a extração
+    print("Arquivos zipados extraídos com sucesso!")
